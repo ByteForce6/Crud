@@ -60,8 +60,27 @@
   </form>
 
   <script type="module">
+    import { muestraTextoDeAyuda } from "./js/lib/muestraTextoDeAyuda.js"
     import { pasatiempoAgrega } from "./js/pasatiempoAgrega.js"
-    formulario.addEventListener("submit", pasatiempoAgrega)
+
+    formulario.nombre.addEventListener("input", copiaMensajes)
+    formulario.addEventListener("submit", guardar)
+
+    function copiaMensajes() {
+      muestraTextoDeAyuda(formulario.nombre, supportingNombre, "Obligatorio")
+    }
+
+    /**
+     * @param {SubmitEvent} evt
+     */
+    function guardar(evt) {
+      copiaMensajes()
+      if (formulario.nombre.validity.valid) {
+        pasatiempoAgrega(evt)
+      } else {
+        evt.preventDefault()
+      }
+    }
   </script>
 
 </body>

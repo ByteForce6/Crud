@@ -10,7 +10,7 @@ function validaPasatiempo($objeto)
         throw new ProblemDetailsException([
             "status" => BAD_REQUEST,
             "title" => "El campo eliminado debe ser entero.",
-            "type" => "/errors/eliminadoincorrecto.html",
+            "type" => "/errores/eliminadoincorrecto.html",
         ]);
 
     if (
@@ -21,14 +21,14 @@ function validaPasatiempo($objeto)
         throw new ProblemDetailsException([
             "status" => BAD_REQUEST,
             "title" => "El id debe ser texto que no esté en blanco.",
-            "type" => "/errors/idincorrecto.html",
+            "type" => "/errores/idincorrecto.html",
         ]);
 
     if (!isset($objeto->PAS_MODIFICACION) || !is_int($objeto->PAS_MODIFICACION))
         throw new ProblemDetailsException([
             "status" => BAD_REQUEST,
             "title" => "La modificacion debe ser número.",
-            "type" => "/errors/modificacionincorrecta.html",
+            "type" => "/errores/modificacionincorrecta.html",
         ]);
 
     if (
@@ -39,7 +39,7 @@ function validaPasatiempo($objeto)
         throw new ProblemDetailsException([
             "status" => BAD_REQUEST,
             "title" => "El nombre debe ser texto que no esté en blanco.",
-            "type" => "/errors/nombreincorrecto.html",
+            "type" => "/errores/nombreincorrecto.html",
         ]);
 
     return [

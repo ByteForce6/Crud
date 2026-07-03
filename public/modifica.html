@@ -67,20 +67,40 @@
       validaEntidadObligatoria
     } from "./js/lib/validaEntidadObligatoria.js"
     import { muestraObjeto } from "./js/lib/muestraObjeto.js"
+    import { muestraTextoDeAyuda } from "./js/lib/muestraTextoDeAyuda.js"
     import { pasatiempoBusca } from "./js/pasatiempoBusca.js"
     import { pasatiempoElimina } from "./js/pasatiempoElimina.js"
     import { pasatiempoModifica } from "./js/pasatiempoModifica.js"
+
     const params = new URL(location.href).searchParams
     const id = params.get("id")
     descargaDatos()
+
     export async function descargaDatos() {
       if (id !== null && id !== "") {
         let modelo = await pasatiempoBusca(id)
         modelo = validaEntidadObligatoria("Pasatiempo", modelo)
         muestraObjeto(document, { nombre: { value: modelo.PAS_NOMBRE } })
-        formulario
-          .addEventListener("submit", event => pasatiempoModifica(event, id))
+
+        formulario.nombre.addEventListener("input", copiaMensajes)
+        formulario.addEventListener("submit", guardar)
         botonEliminar.addEventListener("click", () => pasatiempoElimina(id))
+      }
+    }
+
+    function copiaMensajes() {
+      muestraTextoDeAyuda(formulario.nombre, supportingNombre, "Obligatorio")
+    }
+
+    /**
+     * @param {SubmitEvent} evt
+     */
+    function guardar(evt) {
+      copiaMensajes()
+      if (formulario.nombre.validity.valid) {
+        pasatiempoModifica(evt, id)
+      } else {
+        evt.preventDefault()
       }
     }
   </script>
