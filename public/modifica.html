@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" class="light dark">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Modificar - PWA con Crud</title>
+
+  <meta name="description" content="Ejemplo de PWA con Formulario">
+
+  <script type="module" src="js/lib/registraServiceWorker.js"></script>
+  <script type="module" src="js/lib/manejaErrores.js"></script>
+
+  <meta name="viewport" content="width=device-width">
+  <meta name="theme-color" content="#fffbfe">
+  <link rel="icon" sizes="32x32" href="img/favicon.ico">
+  <link rel="manifest" href="site.webmanifest">
+  <script src="ungap/custom-elements.js"></script>
+
+  <script type="module" src="js/lib/custom/md-app-bar.js"></script>
+
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/transicion_pestanas.css">
+  <link rel="stylesheet" href="css/md-filled-text-field.css">
+  <link rel="stylesheet" href="css/material-symbols-outlined.css">
+  <link rel="stylesheet" href="css/md-standard-icon-button.css">
+
+</head>
+
+<body>
+
+  <form id="formulario" novalidate>
+
+    <md-app-bar adicional="tab">
+
+      <a class="md-standard-icon-button" slot="navigation" title="Cancelar" href="index.html">
+        <span class="material-symbols-outlined">cancel</span></a>
+
+      <h1>Modificar</h1>
+
+      <button type="submit" class="md-standard-icon-button" title="Guardar" slot="action">
+        <span class="material-symbols-outlined">save</span>
+      </button>
+
+      <button id="botonEliminar" type="button" class="md-standard-icon-button" title="Eliminar" slot="action">
+        <span class="material-symbols-outlined">delete_forever</span>
+      </button>
+
+    </md-app-bar>
+
+    <section>
+
+      <p>
+        <label class="md-filled-text-field">
+          <input name="nombre" required placeholder="Nombre*">
+          <span>Nombre *</span>
+          <small id="supportingNombre">Obligatorio</small>
+        </label>
+      </p>
+
+    </section>
+  </form>
+
+  <script type="module">
+    import {
+      validaEntidadObligatoria
+    } from "./js/lib/validaEntidadObligatoria.js"
+    import { muestraObjeto } from "./js/lib/muestraObjeto.js"
+    import { pasatiempoBusca } from "./js/pasatiempoBusca.js"
+    import { pasatiempoElimina } from "./js/pasatiempoElimina.js"
+    import { pasatiempoModifica } from "./js/pasatiempoModifica.js"
+    const params = new URL(location.href).searchParams
+    const id = params.get("id")
+    descargaDatos()
+    export async function descargaDatos() {
+      if (id !== null && id !== "") {
+        let modelo = await pasatiempoBusca(id)
+        modelo = validaEntidadObligatoria("Pasatiempo", modelo)
+        muestraObjeto(document, { nombre: { value: modelo.PAS_NOMBRE } })
+        formulario
+          .addEventListener("submit", event => pasatiempoModifica(event, id))
+        botonEliminar.addEventListener("click", () => pasatiempoElimina(id))
+      }
+    }
+  </script>
+
+</body>
+
+</html>
