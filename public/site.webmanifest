@@ -1,6 +1,6 @@
 {
-    "short_name": "Crud",
-    "name": "PWA con Crud",
+    "short_name": "Películas",
+    "name": "'Películas'",
     "id": "/index.html",
     "start_url": "/index.html",
     "display": "standalone",
@@ -9,18 +9,18 @@
     "display_override": [
         "window-controls-overlay"
     ],
-    "description": "PWA con Crud y sincronización.",
+    "description": "Crud de Películas con sincronizacion.",
     "screenshots": [
         {
             "src": "img/screenshot_horizontal.png",
-            "sizes": "1359x633",
+            "sizes": "1359x634",
             "type": "image/png",
             "form_factor": "wide",
             "label": "PWA con Crud"
         },
         {
             "src": "img/screenshot_vertical.png",
-            "sizes": "397x546",
+            "sizes": "399x550",
             "type": "image/png",
             "form_factor": "narrow",
             "label": "PWA con Crud (2)"
@@ -29,7 +29,7 @@
     "icons": [
         {
             "purpose": "maskable",
-            "sizes": "588x588",
+            "sizes": "980x980",
             "src": "img/maskable_icon.png",
             "type": "image/png"
         },
@@ -77,7 +77,7 @@
         },
         {
             "purpose": "any",
-            "sizes": "588x588",
+            "sizes": "980x980",
             "src": "img/maskable_icon.png",
             "type": "image/png"
         },
@@ -125,7 +125,7 @@
         },
         {
             "purpose": "any",
-            "sizes": "1024x1024",
+            "sizes": "980x980",
             "src": "img/icono2048.png",
             "type": "image/png"
         }

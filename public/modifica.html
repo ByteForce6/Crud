@@ -5,7 +5,7 @@
 
   <meta charset="UTF-8">
 
-  <title>Modificar - PWA con Crud</title>
+  <title>Modificar - Películas</title>
 
   <meta name="description" content="Ejemplo de PWA con Formulario">
 
@@ -53,9 +53,25 @@
 
       <p>
         <label class="md-filled-text-field">
-          <input name="nombre" required placeholder="Nombre*">
-          <span>Nombre *</span>
-          <small id="supportingNombre">Obligatorio</small>
+          <input name="titulo" required placeholder="Título*">
+          <span>Título *</span>
+          <small id="supportingTitulo">Obligatorio</small>
+        </label>
+      </p>
+
+      <p>
+        <label class="md-filled-text-field">
+          <input name="genero" required placeholder="Género*">
+          <span>Género *</span>
+          <small id="supportingGenero">Obligatorio</small>
+        </label>
+      </p>
+
+      <p>
+        <label class="md-filled-text-field">
+          <input name="duracion" required placeholder="Duración en minutos*">
+          <span>Duración en minutos *</span>
+          <small id="supportingDuracion">Obligatorio</small>
         </label>
       </p>
 
@@ -68,9 +84,9 @@
     } from "./js/lib/validaEntidadObligatoria.js"
     import { muestraObjeto } from "./js/lib/muestraObjeto.js"
     import { muestraTextoDeAyuda } from "./js/lib/muestraTextoDeAyuda.js"
-    import { pasatiempoBusca } from "./js/pasatiempoBusca.js"
-    import { pasatiempoElimina } from "./js/pasatiempoElimina.js"
-    import { pasatiempoModifica } from "./js/pasatiempoModifica.js"
+    import { peliculaBusca } from "./js/peliculaBusca.js"
+    import { peliculaElimina } from "./js/peliculaElimina.js"
+    import { peliculaModifica } from "./js/peliculaModifica.js"
 
     const params = new URL(location.href).searchParams
     const id = params.get("id")
@@ -78,18 +94,22 @@
 
     export async function descargaDatos() {
       if (id !== null && id !== "") {
-        let modelo = await pasatiempoBusca(id)
-        modelo = validaEntidadObligatoria("Pasatiempo", modelo)
-        muestraObjeto(document, { nombre: { value: modelo.PAS_NOMBRE } })
+        let modelo = await peliculaBusca(id)
+        modelo = validaEntidadObligatoria("Pelicula", modelo)
+        muestraObjeto(document, { titulo: { value: modelo.PEL_TITULO }, genero: { value: modelo.PEL_GENERO }, duracion: { value: modelo.PEL_DURACION } })
 
-        formulario.nombre.addEventListener("input", copiaMensajes)
+        formulario.titulo.addEventListener("input", copiaMensajes)
+        formulario.genero.addEventListener("input", copiaMensajes)
+        formulario.duracion.addEventListener("input", copiaMensajes)
         formulario.addEventListener("submit", guardar)
-        botonEliminar.addEventListener("click", () => pasatiempoElimina(id))
+        botonEliminar.addEventListener("click", () => peliculaElimina(id))
       }
     }
 
     function copiaMensajes() {
-      muestraTextoDeAyuda(formulario.nombre, supportingNombre, "Obligatorio")
+      muestraTextoDeAyuda(formulario.titulo, supportingTitulo, "Obligatorio")
+      muestraTextoDeAyuda(formulario.genero, supportingGenero, "Obligatorio")
+      muestraTextoDeAyuda(formulario.duracion, supportingDuracion, "Obligatorio")
     }
 
     /**
@@ -97,14 +117,17 @@
      */
     function guardar(evt) {
       copiaMensajes()
-      if (formulario.nombre.validity.valid) {
-        pasatiempoModifica(evt, id)
+      if (
+        formulario.titulo.validity.valid &&
+        formulario.genero.validity.valid &&
+        formulario.duracion.validity.valid
+      ) {
+        peliculaModifica(evt, id)
       } else {
         evt.preventDefault()
       }
     }
   </script>
-
 </body>
 
 </html>

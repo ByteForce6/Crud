@@ -2,17 +2,17 @@ import { htmlentities } from "./lib/htmlentities.js"
 import { muestraObjeto } from "./lib/muestraObjeto.js"
 
 /**
- * @param {import("./PASATIEMPO.js").PASATIEMPO[]} pasatiempos
+ * @param {import("./PELICULA.js").PELICULA[]} peliculas
  */
-export function renderiza(pasatiempos) {
+export function renderiza(peliculas) {
     let render = ""
-    for (const modelo of pasatiempos) {
-        const nombre = htmlentities(modelo.PAS_NOMBRE)
-        const searchParams = new URLSearchParams([["id", modelo.PAS_ID]])
+    for (const modelo of peliculas) {
+        const titulo = htmlentities(modelo.PEL_TITULO)
+        const searchParams = new URLSearchParams([["id", modelo.PEL_ID]])
         const params = htmlentities(searchParams.toString())
         render += /* html */
             `<li>
-     <p><a class="md-one-line" href="modifica.html?${params}"><span class="headline">${nombre}</span></a></p>
+     <p><a class="md-two-line" href="modifica.html?${params}"><span class="headline">${titulo}</span></a></p>
     </li>`
     }
     muestraObjeto(

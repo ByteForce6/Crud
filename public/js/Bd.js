@@ -1,9 +1,10 @@
-export const ALMACEN_PASATIEMPO = "PASATIEMPO"
-export const PAS_ID = "PAS_ID"
-export const INDICE_NOMBRE = "INDICE_NOMBRE"
-export const PAS_NOMBRE = "PAS_NOMBRE"
+export const ALMACEN_PELICULA = "PELICULA"
+export const PEL_ID = "PEL_ID"
+export const INDICE_TITULO = "INDICE_TITULO"
+export const PEL_TITULO = "PEL_TITULO"
 const BD_NOMBRE = "sincro"
-const BD_VERSION = 1
+const BD_VERSION = 2
+
 
 /** @type { Promise<IDBDatabase> } */
 export const Bd = new Promise((resolve, reject) => {
@@ -24,16 +25,16 @@ export const Bd = new Promise((resolve, reject) => {
         const bd = solicitud.result
 
         // Como hay cambio de versión, borra el almacén si es que existe.
-        if (bd.objectStoreNames.contains(ALMACEN_PASATIEMPO)) {
-            bd.deleteObjectStore(ALMACEN_PASATIEMPO)
+        if (bd.objectStoreNames.contains(ALMACEN_PELICULA)) {
+            bd.deleteObjectStore(ALMACEN_PELICULA)
         }
 
         // Crea el almacén "PASATIEMPO" con el campo llave "PAS_ID".
-        const almacenPasatiempo =
-            bd.createObjectStore(ALMACEN_PASATIEMPO, { keyPath: PAS_ID })
+       const almacenPelicula =
+            bd.createObjectStore(ALMACEN_PELICULA, { keyPath: PEL_ID })
 
         // Crea un índice ordenado por el campo PAS_NOMBRE que no acepta duplicados.
-        almacenPasatiempo.createIndex(INDICE_NOMBRE, PAS_NOMBRE)
+        almacenPelicula.createIndex(INDICE_TITULO, PEL_TITULO)
     }
 
 })

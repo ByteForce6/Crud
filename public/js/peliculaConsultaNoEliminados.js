@@ -1,23 +1,25 @@
+import { ALMACEN_PELICULA, Bd, INDICE_TITULO } from "./Bd.js"
 import { bdConsulta } from "./lib/bdConsulta.js"
-import { validaPasatiempo } from "./validaPasatiempo.js"
-import { ALMACEN_PASATIEMPO, Bd } from "./Bd.js"
+import { validaPelicula } from "./validaPelicula.js"
 
-/**
- * Lista todos los objetos, incluyendo los que tienen borrado lógico.
- */
-export async function pasatiempoConsultaTodos() {
+export async function peliculaConsultaNoEliminados() {
 
-    return bdConsulta(Bd, [ALMACEN_PASATIEMPO],
+    return bdConsulta(Bd, [ALMACEN_PELICULA],
         /**
-         * @param {(resultado: import("./PASATIEMPO.js").PASATIEMPO[])=>void
+         * @param {(resultado: import("./PELICULA.js").PELICULA[])=>void
          *                                                                  } resolve
          */
         (transaccion, resolve) => {
 
             const resultado = []
 
+            const almacenPelicula = transaccion.objectStore(ALMACEN_PELICULA)
+
+            // Usa el índice INDICE_TITULO para recuperar los datos ordenados.
+            const indiceTitulo = almacenPelicula.index(INDICE_TITULO)
+
             // Pide un cursor para recorrer cada objeto que devuelve la consulta.
-            const consulta = transaccion.objectStore(ALMACEN_PASATIEMPO).openCursor()
+            const consulta = indiceTitulo.openCursor()
 
             /* onsuccess se invoca por cada uno de los objetos de la consulta y una vez
              * cuando se acaban dichos objetos. */
@@ -32,8 +34,11 @@ export async function pasatiempoConsultaTodos() {
                     resolve(resultado)
                 } else {
                     /* Si el cursor no vale null y hay más objetos, el siguiente se obtiene con
-                     *  cursor.value*/
-                    resultado.push(validaPasatiempo(cursor.value))
+                     *  cursor.value */
+                    const modelo = validaPelicula(cursor.value)
+                    if (modelo.PEL_ELIMINADO === 0) {
+                        resultado.push(modelo)
+                    }
                     /* Busca el siguiente objeto de la consulta, que se recupera la siguiente
                      * vez que se invoque la función onsuccess. */
                     cursor.continue()

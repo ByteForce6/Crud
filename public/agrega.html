@@ -5,7 +5,7 @@
 
   <meta charset="UTF-8">
 
-  <title>Agregar - PWA con Crud</title>
+  <title>Agregar - Películas</title>
 
   <meta name="description" content="Ejemplo de PWA con Formulario">
 
@@ -49,9 +49,25 @@
 
       <p>
         <label class="md-filled-text-field">
-          <input name="nombre" required placeholder="Nombre*">
-          <span>Nombre *</span>
-          <small id="supportingNombre">Obligatorio</small>
+          <input name="titulo" required placeholder="Título*">
+          <span>Título *</span>
+          <small id="supportingTitulo">Obligatorio</small>
+        </label>
+      </p>
+
+      <p>
+        <label class="md-filled-text-field">
+          <input name="genero" required placeholder="Género*">
+          <span>Género *</span>
+          <small id="supportingGenero">Obligatorio</small>
+        </label>
+      </p>
+
+      <p>
+        <label class="md-filled-text-field">
+          <input name="duracion" required placeholder="Duración en minutos*">
+          <span>Duración en minutos *</span>
+          <small id="supportingDuracion">Obligatorio</small>
         </label>
       </p>
 
@@ -61,13 +77,17 @@
 
   <script type="module">
     import { muestraTextoDeAyuda } from "./js/lib/muestraTextoDeAyuda.js"
-    import { pasatiempoAgrega } from "./js/pasatiempoAgrega.js"
+    import { peliculaAgrega } from "./js/peliculaAgrega.js"
 
-    formulario.nombre.addEventListener("input", copiaMensajes)
+    formulario.titulo.addEventListener("input", copiaMensajes)
+    formulario.genero.addEventListener("input", copiaMensajes)
+    formulario.duracion.addEventListener("input", copiaMensajes)
     formulario.addEventListener("submit", guardar)
 
     function copiaMensajes() {
-      muestraTextoDeAyuda(formulario.nombre, supportingNombre, "Obligatorio")
+      muestraTextoDeAyuda(formulario.titulo, supportingTitulo, "Obligatorio")
+      muestraTextoDeAyuda(formulario.genero, supportingGenero, "Obligatorio")
+      muestraTextoDeAyuda(formulario.duracion, supportingDuracion, "Obligatorio")
     }
 
     /**
@@ -75,8 +95,12 @@
      */
     function guardar(evt) {
       copiaMensajes()
-      if (formulario.nombre.validity.valid) {
-        pasatiempoAgrega(evt)
+      if (
+        formulario.titulo.validity.valid &&
+        formulario.genero.validity.valid &&
+        formulario.duracion.validity.valid
+      ) {
+        peliculaAgrega(evt)
       } else {
         evt.preventDefault()
       }
